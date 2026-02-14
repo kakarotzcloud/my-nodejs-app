@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Node.js UI Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Node.js UI</h2>
+    <p>Click the button to check server status</p>
+    <button onclick="checkStatus()">Check Status</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function checkStatus() {
+      fetch("/api/status")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("status").innerText =
+            data.message;
+        })
+        .catch(() => {
+          document.getElementById("status").innerText =
+            "Error connecting to server";
+        });
+    }
+  </script>
+
+</body>
+</html>
